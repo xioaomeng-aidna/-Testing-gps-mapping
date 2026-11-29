@@ -61,4 +61,4 @@ $('downloadJson').onclick=()=>{try{const blob=new Blob([$('exportText').value],{
 $('import').onclick=()=>$('file').click();$('file').onchange=e=>{let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);anchors=d.anchors||[];cal=d.calibration||[];lines=d.lines||[];n=anchors.length+1;if(d.center)map.setView([d.center.lat,d.center.lng],d.zoom||16);draw();msg('JSON 已載入。')}catch{msg('JSON 格式無法讀取。')}};r.readAsText(e.target.files[0])};
 try{let d=JSON.parse(localStorage.getItem('mallnav_v17')||'null');if(d){anchors=d.anchors||[];cal=d.calibration||[];lines=d.lines||[];n=anchors.length+1;if(d.center)map.setView([d.center.lat,d.center.lng],d.zoom||16);draw()}}catch{}
 })();
-</script></html>
+</script></html>   
